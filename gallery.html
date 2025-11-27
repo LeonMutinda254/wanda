@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="View photos of Wanda School activities, classrooms, and events. See our students learning, playing, and growing in Athi River, Kenya.">
+    <meta name="keywords" content="Wanda School photos, kindergarten gallery Athi River, school activities Kenya">
+    <title>Gallery - Wanda School | Photos & Memories</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    
+    <style>
+        /* Lightbox Styles */
+        .lightbox-modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            padding-top: 50px;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.95);
+        }
+
+        .lightbox-content {
+            margin: auto;
+            display: block;
+            max-width: 90%;
+            max-height: 80vh;
+            object-fit: contain;
+        }
+
+        .lightbox-caption {
+            margin: auto;
+            display: block;
+            width: 80%;
+            max-width: 700px;
+            text-align: center;
+            color: #fff;
+            padding: 10px 0;
+            min-height: 50px;
+        }
+
+        .lightbox-caption h5 {
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .lightbox-caption p {
+            color: #ccc;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+            z-index: 10000;
+        }
+
+        .lightbox-close:hover,
+        .lightbox-close:focus {
+            color: #bbb;
+        }
+
+        .lightbox-prev,
+        .lightbox-next {
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            width: auto;
+            padding: 16px;
+            margin-top: -50px;
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+            transition: 0.6s ease;
+            border: none;
+            background-color: rgba(0, 0, 0, 0.5);
+            user-select: none;
+            z-index: 10000;
+        }
+
+        .lightbox-next {
+            right: 0;
+            border-radius: 3px 0 0 3px;
+        }
+
+        .lightbox-prev {
+            left: 0;
+            border-radius: 0 3px 3px 0;
+        }
+
+        .lightbox-prev:hover,
+        .lightbox-next:hover {
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+
+        .gallery-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            display: block;
+        }
+
+        .gallery-card:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            padding: 20px;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+            pointer-events: none;
+        }
+
+        .gallery-card:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-overlay h5 {
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: white;
+        }
+
+        .gallery-overlay p {
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            color: white;
+        }
+
+        .gallery-overlay button {
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="images/logo.png" alt="Wanda School Logo" height="50">
+                <span class="brand-text">Wanda School</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="programs.html">Programs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="admissions.html">Admissions</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="gallery.html">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+                <a href="admissions.html" class="btn btn-primary ms-lg-3">Enroll Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="page-hero" style="background-image: url('images/hero-gallery.jpg');">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center hero-content">
+                    <h1 class="display-4 fw-bold text-white">Photo Gallery</h1>
+                    <p class="lead text-white">Capturing Moments of Joy, Learning & Growth</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Grid -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-4" id="galleryGrid">
+                <!-- Image 1 -->
+                <div class="col-md-4 col-sm-6 gallery-item">
+                    <div class="gallery-card" data-index="0">
+                        <img src="images/gallery-cultural-day-01.jpg" alt="Cultural Day celebration" class="img-fluid">
+                        <div class="gallery-overlay">
+                            <h5>Cultural Day</h5>
+                            <p>Celebrating diverse traditions and heritage through vibrant performances</p>
+                            <button class="btn btn-light btn-sm">
+                                <i class="fas fa-search-plus"></i> View
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image 2 -->
+                <div class="col-md-4 col-sm-6 gallery-item">
+                    <div class="gallery-card" data-index="1">
+                        <img src="images/gallery-skating-02.jpg" alt="Children skating activity" class="img-fluid">
+                        <div class="gallery-overlay">
+                            <h5>Skating</h5>
+                            <p>Building balance and coordination through exciting skating sessions</p>
+                            <button class="btn btn-light btn-sm">
+                                <i class="fas fa-search-plus"></i> View
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image 3 -->
+                <div class="col-md-4 col-sm-6 gallery-item">
+                    <div class="gallery-card" data-index="2">
+                        <img src="images/gallery-environment-day-03.jpg" alt="Environment Day activities" class="img-fluid">
+                        <div class="gallery-overlay">
+                            <h5>Environment Day</h5>
+                            <p>Learning to love and protect our planet through eco-friendly activities</p>
+                            <button class="btn btn-light btn-sm">
+                                <i class="fas fa-search-plus"></i> View
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image 4 -->
+                <div class="col-md-4 col-sm-6 gallery-item">
+                    <div class="gallery-card" data-index="3">
+                        <img src="images/gallery-career-day-04.jpg" alt="Career Day event" class="img-fluid">
+                        <div class="gallery-overlay">
+                            <h5>Career Day</h5>
+                            <p>Exploring future dreams as children dress up in various professions</p>
+                            <button class="btn btn-light btn-sm">
+                                <i class="fas fa-search-plus"></i> View
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image 5 -->
+                <div class="col-md-4 col-sm-6 gallery-item">
+                    <div class="gallery-card" data-index="4">
+                        <img src="images/gallery-valentines-day-05.jpg" alt="Valentine's Day celebration" class="img-fluid">
+                        <div class="gallery-overlay">
+                            <h5>Valentine's Day</h5>
+                            <p>Spreading love and kindness through heartfelt crafts and activities</p>
+                            <button class="btn btn-light btn-sm">
+                                <i class="fas fa-search-plus"></i> View
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image 6 -->
+                <div class="col-md-4 col-sm-6 gallery-item">
+                    <div class="gallery-card" data-index="5">
+                        <img src="images/gallery-wilson-airport-trip-06.jpg" alt="Trip to Wilson Airport" class="img-fluid">
+                        <div class="gallery-overlay">
+                            <h5>Trip to Wilson Airport</h5>
+                            <p>Discovering the world of aviation on an exciting airport adventure</p>
+                            <button class="btn btn-light btn-sm">
+                                <i class="fas fa-search-plus"></i> View
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image 7 -->
+                <div class="col-md-4 col-sm-6 gallery-item">
+                    <div class="gallery-card" data-index="6">
+                        <img src="images/gallery-swimming-07.jpg" alt="Swimming lessons" class="img-fluid">
+                        <div class="gallery-overlay">
+                            <h5>Swimming</h5>
+                            <p>Splashing into fun while learning essential water safety skills</p>
+                            <button class="btn btn-light btn-sm">
+                                <i class="fas fa-search-plus"></i> View
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image 8 -->
+                <div class="col-md-4 col-sm-6 gallery-item">
+                    <div class="gallery-card" data-index="7">
+                        <img src="images/gallery-museum-trip-08.jpg" alt="Trip to the Museum" class="img-fluid">
+                        <div class="gallery-overlay">
+                            <h5>Trip to the Museum</h5>
+                            <p>Exploring history and culture through fascinating museum exhibits</p>
+                            <button class="btn btn-light btn-sm">
+                                <i class="fas fa-search-plus"></i> View
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image 9 -->
+                <div class="col-md-4 col-sm-6 gallery-item">
+                    <div class="gallery-card" data-index="8">
+                        <img src="images/gallery-cultural-day-09.jpg" alt="Cultural Day celebration" class="img-fluid">
+                        <div class="gallery-overlay">
+                            <h5>Cultural Day</h5>
+                            <p>Honoring our rich heritage with traditional dances and colorful attire</p>
+                            <button class="btn btn-light btn-sm">
+                                <i class="fas fa-search-plus"></i> View
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image 10 -->
+                <div class="col-md-4 col-sm-6 gallery-item">
+                    <div class="gallery-card" data-index="9">
+                        <img src="images/gallery-ballet-10.jpg" alt="Ballet classes" class="img-fluid">
+                        <div class="gallery-overlay">
+                            <h5>Ballet</h5>
+                            <p>Dancing with grace and elegance in our beautiful ballet sessions</p>
+                            <button class="btn btn-light btn-sm">
+                                <i class="fas fa-search-plus"></i> View
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image 11 -->
+                <div class="col-md-4 col-sm-6 gallery-item">
+                    <div class="gallery-card" data-index="10">
+                        <img src="images/gallery-tree-planting-day-11.jpg" alt="Tree Planting Day" class="img-fluid">
+                        <div class="gallery-overlay">
+                            <h5>Tree Planting Day</h5>
+                            <p>Nurturing nature and growing green habits for a sustainable future</p>
+                            <button class="btn btn-light btn-sm">
+                                <i class="fas fa-search-plus"></i> View
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image 12 -->
+                <div class="col-md-4 col-sm-6 gallery-item">
+                    <div class="gallery-card" data-index="11">
+                        <img src="images/gallery-giraffe-centre-trip-12.jpg" alt="Trip to Giraffe Centre" class="img-fluid">
+                        <div class="gallery-overlay">
+                            <h5>Trip to Giraffe Centre</h5>
+                            <p>An unforgettable adventure meeting and feeding gentle giants</p>
+                            <button class="btn btn-light btn-sm">
+                                <i class="fas fa-search-plus"></i> View
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div id="lightboxModal" class="lightbox-modal">
+        <span class="lightbox-close">&times;</span>
+        <img class="lightbox-content" id="lightboxImage" alt="Gallery image">
+        <div class="lightbox-caption" id="lightboxCaption"></div>
+        <button class="lightbox-prev">&#10094;</button>
+        <button class="lightbox-next">&#10095;</button>
+    </div>
+
+    <!-- CTA Section -->
+    <section class="cta-section py-5">
+        <div class="container text-center">
+            <h2 class="text-white mb-4">Want to Be Part of Our Story?</h2>
+            <p class="text-white lead mb-4">Join the Wanda School family and create beautiful memories!</p>
+            <a href="admissions.html" class="btn btn-warning btn-lg px-5 py-3 me-3">Enroll Today</a>
+            <a href="contact.html" class="btn btn-outline-light btn-lg px-5 py-3">Schedule a Visit</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+     <footer class="bg-dark text-white pt-5 pb-3">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h5 class="mb-3">Wanda School</h5>
+                    <p class="fst-italic">"Anchored in Christ, Learning for Life"</p>
+                    <p>Premier kindergarten and early childhood education center in Athi River, Kenya.</p>
+                    <div class="social-links mt-3">
+                        <a href="https://www.facebook.com/Wandaschoolathiriver" target="_blank" class="text-white me-3"><i class="fab fa-facebook fa-2x"></i></a>
+                        <a href="https://www.instagram.com/wandaschoolathi" target="_blank" class="text-white me-3"><i class="fab fa-instagram fa-2x"></i></a>
+                        <a href="https://www.tiktok.com/@wanda.school" target="_blank" class="text-white"><i class="fab fa-tiktok fa-2x"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h5 class="mb-3">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-white-50">Home</a></li>
+                        <li><a href="about.html" class="text-white-50">About</a></li>
+                        <li><a href="programs.html" class="text-white-50">Programs</a></li>
+                        <li><a href="admissions.html" class="text-white-50">Admissions</a></li>
+                        <li><a href="gallery.html" class="text-white-50">Gallery</a></li>
+                        <li><a href="blog.html" class="text-white-50">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="mb-3">Programs</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="programs.html#playgroup" class="text-white-50">Playgroup (Ages 2-4)</a></li>
+                        <li><a href="programs.html#preprimary" class="text-white-50">Pre-Primary 1 (Ages 4-5)</a></li>
+                        <li><a href="programs.html#preprimary" class="text-white-50">Pre-Primary 2 (Ages 5-6)</a></li>
+                        <li><a href="programs.html#primary" class="text-white-50">Grade 1 (Ages 6-7)</a></li>
+                        <li><a href="programs.html#primary" class="text-white-50">Grade 2 (Ages 7-8)</a></li>
+                        <li><a href="programs.html#primary" class="text-white-50">Grade 3 (Ages 8-9)</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="mb-3">Contact Us</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-map-marker-alt me-2"></i><a href="https://www.google.com/maps/place/Wanda+School/@-1.4507971,36.9799888,17z/data=!4m6!3m5!1s0x182f7535a8e5377f:0x9351ec69168984af!8m2!3d-1.4508025!4d36.9825637!16s%2Fg%2F11nxdtjd82?entry=ttu&g_ep=EgoyMDI1MTExMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="text-white-50 text-decoration-none">Waridi Lane, off KMC Road<br>Athi River, Machakos County</a></li>
+                        <li><i class="fas fa-phone me-2"></i><a href="tel:+254757925845" class="text-white-50 text-decoration-none">+254 757 925 845</a></li>
+                        <li><i class="fas fa-envelope me-2"></i><a href="/cdn-cgi/l/email-protection#c6b1a7a8a2a7b5a5aea9a9aaa7b2aeaf86a1aba7afaae8a5a9ab" class="text-white-50 text-decoration-none"><span class="__cf_email__" data-cfemail="b8cfd9d6dcd9cbdbd0d7d7d4d9ccd0d1f8dfd5d9d1d496dbd7d5">[email&#160;protected]</span></a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="bg-white my-4">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0">&copy; 2025 Wanda School. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p class="mb-0">Formerly Kindercare Daycare</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Gallery images array
+        const galleryImages = [
+            { src: 'images/gallery-cultural-day-01.jpg', title: 'Cultural Day', description: 'Celebrating diverse traditions and heritage through vibrant performances' },
+            { src: 'images/gallery-skating-02.jpg', title: 'Skating', description: 'Building balance and coordination through exciting skating sessions' },
+            { src: 'images/gallery-environment-day-03.jpg', title: 'Environment Day', description: 'Learning to love and protect our planet through eco-friendly activities' },
+            { src: 'images/gallery-career-day-04.jpg', title: 'Career Day', description: 'Exploring future dreams as children dress up in various professions' },
+            { src: 'images/gallery-valentines-day-05.jpg', title: "Valentine's Day", description: 'Spreading love and kindness through heartfelt crafts and activities' },
+            { src: 'images/gallery-wilson-airport-trip-06.jpg', title: 'Trip to Wilson Airport', description: 'Discovering the world of aviation on an exciting airport adventure' },
+            { src: 'images/gallery-swimming-07.jpg', title: 'Swimming', description: 'Splashing into fun while learning essential water safety skills' },
+            { src: 'images/gallery-museum-trip-08.jpg', title: 'Trip to the Museum', description: 'Exploring history and culture through fascinating museum exhibits' },
+            { src: 'images/gallery-cultural-day-09.jpg', title: 'Cultural Day', description: 'Honoring our rich heritage with traditional dances and colorful attire' },
+            { src: 'images/gallery-ballet-10.jpg', title: 'Ballet', description: 'Dancing with grace and elegance in our beautiful ballet sessions' },
+            { src: 'images/gallery-tree-planting-day-11.jpg', title: 'Tree Planting Day', description: 'Nurturing nature and growing green habits for a sustainable future' },
+            { src: 'images/gallery-giraffe-centre-trip-12.jpg', title: 'Trip to Giraffe Centre', description: 'An unforgettable adventure meeting and feeding gentle giants' }
+        ];
+
+        let currentImageIndex = 0;
+        const modal = document.getElementById('lightboxModal');
+        const modalImg = document.getElementById('lightboxImage');
+        const captionText = document.getElementById('lightboxCaption');
+        const closeBtn = document.querySelector('.lightbox-close');
+        const prevBtn = document.querySelector('.lightbox-prev');
+        const nextBtn = document.querySelector('.lightbox-next');
+
+        // Add click event to all gallery cards
+        document.addEventListener('DOMContentLoaded', function() {
+            const galleryCards = document.querySelectorAll('.gallery-card');
+            
+            galleryCards.forEach(function(card) {
+                card.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const index = parseInt(this.getAttribute('data-index'));
+                    openLightbox(index);
+                });
+            });
+        });
+
+        function openLightbox(index) {
+            currentImageIndex = index;
+            modal.style.display = 'block';
+            modalImg.src = galleryImages[index].src;
+            captionText.innerHTML = '<h5>' + galleryImages[index].title + '</h5><p>' + galleryImages[index].description + '</p>';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function changeImage(direction) {
+            currentImageIndex += direction;
+            if (currentImageIndex >= galleryImages.length) {
+                currentImageIndex = 0;
+            } else if (currentImageIndex < 0) {
+                currentImageIndex = galleryImages.length - 1;
+            }
+            modalImg.src = galleryImages[currentImageIndex].src;
+            captionText.innerHTML = '<h5>' + galleryImages[currentImageIndex].title + '</h5><p>' + galleryImages[currentImageIndex].description + '</p>';
+        }
+
+        // Close button click
+        closeBtn.addEventListener('click', closeLightbox);
+
+        // Previous button click
+        prevBtn.addEventListener('click', function() {
+            changeImage(-1);
+        });
+
+        // Next button click
+        nextBtn.addEventListener('click', function() {
+            changeImage(1);
+        });
+
+        // Click outside image to close
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                closeLightbox();
+            }
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (modal.style.display === 'block') {
+                if (e.key === 'Escape') {
+                    closeLightbox(

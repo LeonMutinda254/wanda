@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Wanda School - Premier early childhood and primary education center in Athi River, Kenya. Anchored in Christ, learning for life. Playgroup to Grade 3 programs for ages 2-9.">
+    <meta name="keywords" content="primary school Athi River Kenya, Wanda School playgroup, early childhood education Kenya, Christian school Athi River, Wanda School, pre-primary Athi River">
+    <title>Wanda School - Anchored in Christ, Learning for Life | Primary School Athi River Kenya</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/main.css">
+    
+    <style>
+        /* Hero Section Fix - Add these styles inline to override any issues */
+        .hero-section {
+            position: relative;
+            background-image: url('images/hero-banner.jpg');
+            background-size: cover !important;
+            background-position: center center !important;
+            background-repeat: no-repeat !important;
+            background-attachment: scroll;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .min-vh-75 {
+            min-height: 75vh;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                min-height: 500px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="images/logo.png" alt="Wanda School Logo" height="50" class="d-inline-block align-text-top">
+                <span class="brand-text">Wanda School</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="programs.html">Programs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="admissions.html">Admissions</a></li>
+                    <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+                <a href="admissions.html" class="btn btn-primary ms-lg-3">Enroll Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="row align-items-center min-vh-75">
+                <div class="col-lg-8 mx-auto text-center hero-content">
+                    <h1 class="display-3 fw-bold text-white mb-4">Welcome to Wanda School</h1>
+                    <p class="lead text-white mb-4 fs-3">Where Little Minds Grow Big!</p>
+                    <p class="text-white mb-5 fs-4 fst-italic">"Anchored in Christ, Learning for Life"</p>
+                    <a href="admissions.html" class="btn btn-warning btn-lg px-5 py-3 me-3">Enroll Your Child</a>
+                    <a href="about.html" class="btn btn-outline-light btn-lg px-5 py-3">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Welcome Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <h2 class="section-title">Welcome to Our Family!</h2>
+                    <p class="lead">At Wanda School, we believe every child is a unique gift from God, deserving of a nurturing environment where they can flourish.</p>
+                    <p>Located in the heart of Athi River, our school provides a safe, Christ-centered space where children from the age of two explore, learn and grow through play-based education. Every step of the child's journey is celebrated.</p>
+                    <div class="row mt-4">
+                        <div class="col-md-6 mb-3">
+                            <div class="feature-box">
+                                <i class="fas fa-cross text-primary fs-2 mb-3"></i>
+                                <h5>Christ-Centered</h5>
+                                <p>Faith-based values guide everything we do</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="feature-box">
+                                <i class="fas fa-heart text-danger fs-2 mb-3"></i>
+                                <h5>Safe & Caring</h5>
+                                <p>A nurturing environment for every child</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <img src="images/children-learning.jpg" alt="Happy children at Wanda School" class="img-fluid rounded shadow">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Programs -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title text-center mb-5">Our Programs</h2>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="program-card">
+                        <div class="program-icon">
+                            <i class="fas fa-baby text-primary"></i>
+                        </div>
+                        <h3>Playgroup (Ages 2-4)</h3>
+                        <p>Where curiosity begins and little hearts feel at home. Our Playgroup offers a warm, safe and stimulating space where children learn through guided play, exploration and social interaction.</p>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-check text-success me-2"></i>Play-based learning experiences</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Early language & communication development</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Music, dance, art & sensory activities</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Outdoor play & motor-skill development</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Social interaction & sharing skills</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Age-appropriate routines (snack time, toileting, rest)</li>
+                        </ul>
+                        <a href="programs.html#playgroup" class="btn btn-outline-primary">Learn More</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="program-card">
+                        <div class="program-icon">
+                            <i class="fas fa-child text-success"></i>
+                        </div>
+                        <h3>Pre-Primary (Ages 4-6)</h3>
+                        <p>Our PP1 and PP2 classes provide a warm, structured and engaging environment where children build strong foundational skills for primary school. Learners explore literacy, numeracy and creativity through activity based learning that supports confidence, independence and curiosity.</p>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-check text-success me-2"></i>Early literacy and numeracy foundations</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Hands on learning activities</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Creative arts, music and movement</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Outdoor play and physical development</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Social skills and emotional growth</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Technology enriched learning</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Small classes for personalized attention</li>
+                        </ul>
+                        <a href="programs.html#preprimary" class="btn btn-outline-success">Learn More</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="program-card">
+                        <div class="program-icon">
+                            <i class="fas fa-graduation-cap text-warning"></i>
+                        </div>
+                        <h3>Primary (Grades 1-3)</h3>
+                        <p>Our Grade 1 to 3 classes provide a strong academic foundation, nurturing confident, independent and creative young learners. Children advance in literacy, numeracy and critical thinking while developing positive character, problem solving skills and a love for learning.</p>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-check text-success me-2"></i>Competency based learning</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Advanced literacy and numeracy</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Creative arts, music and movement</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Technology integration in learning</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Problem solving and critical thinking</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Social and emotional development</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Clean environment and supportive classrooms</li>
+                        </ul>
+                        <a href="programs.html#primary" class="btn btn-outline-warning">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Latest News -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title text-center mb-5">Latest News</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="news-card">
+                        <img src="images/blog-1.jpg" alt="Citizen TV Feature" class="img-fluid">
+                        <div class="news-content">
+                            <h4>Featured on Citizen TV Junior Show!</h4>
+                            <p class="text-muted"><i class="far fa-calendar me-2"></i>November 24, 2025</p>
+                            <p>We're thrilled to have been featured on Citizen TV's Junior Show, showcasing our innovative approach to early childhood education!</p>
+                            <a href="blog.html" class="btn btn-sm btn-primary">Read More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="news-card">
+                        <img src="images/blog-2.jpg" alt="Cultural Day" class="img-fluid">
+                        <div class="news-content">
+                            <h4>Cultural Day Success</h4>
+                            <p class="text-muted"><i class="far fa-calendar me-2"></i>October 17, 2024</p>
+                            <p>Our students amazed everyone with beautiful different cultural performances and traditional dances.</p>
+                            <a href="blog.html" class="btn btn-sm btn-primary">Read More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="news-card">
+                        <img src="images/blog-3.jpg" alt="New Term" class="img-fluid">
+                        <div class="news-content">
+                            <h4>New Term Enrollment Open</h4>
+                            <p class="text-muted"><i class="far fa-calendar me-2"></i>January 5, 2026</p>
+                            <p>Secure your child's spot for the new term! Limited spaces available in our playgroup and kindergarten programs.</p>
+                            <a href="admissions.html" class="btn btn-sm btn-primary">Enroll Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title text-center mb-5">What Parents Say</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="stars mb-3">
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                        </div>
+                        <p class="fst-italic">"Outstanding school! The administration is focused, aligned, and committed to the exceptional education standards we all desire for our children. Kudos to Wanda School!"</p>
+                        <div class="testimonial-author">
+                            <strong>- Sally Kimathi</strong>
+                            <small class="d-block text-muted">Parent</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="stars mb-3">
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                        </div>
+                        <p class="fst-italic">"Excellent is an understatement! Fantastic work, and please continue raising the bar for quality education. Wanda School truly delivers excellence!"</p>
+                        <div class="testimonial-author">
+                            <strong>- Grace Wanja</strong>
+                            <small class="d-block text-muted">Parent</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="stars mb-3">
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                        </div>
+                        <p class="fst-italic">"You will always remain the number one comprehensive school in our community. I salute Wanda School for your dedication and excellence!"</p>
+                        <div class="testimonial-author">
+                            <strong>- Christine Nangira</strong>
+                            <small class="d-block text-muted">Parent</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section py-5">
+        <div class="container text-center">
+            <h2 class="text-white mb-4">Ready to Join Our Family?</h2>
+            <p class="text-white lead mb-4">Give your child the gift of quality early childhood education in a Christ-centered environment.</p>
+            <a href="admissions.html" class="btn btn-warning btn-lg px-5 py-3 me-3">Enroll Now</a>
+            <a href="contact.html" class="btn btn-outline-light btn-lg px-5 py-3">Contact Us</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-5 pb-3">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h5 class="mb-3">Wanda School</h5>
+                    <p class="fst-italic">"Anchored in Christ, Learning for Life"</p>
+                    <p>Premier kindergarten and early childhood education center in Athi River, Kenya.</p>
+                    <div class="social-links mt-3">
+                        <a href="https://www.facebook.com/Wandaschoolathiriver" target="_blank" class="text-white me-3"><i class="fab fa-facebook fa-2x"></i></a>
+                        <a href="https://www.instagram.com/wandaschoolathi" target="_blank" class="text-white me-3"><i class="fab fa-instagram fa-2x"></i></a>
+                        <a href="https://www.tiktok.com/@wanda.school" target="_blank" class="text-white"><i class="fab fa-tiktok fa-2x"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h5 class="mb-3">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-white-50">Home</a></li>
+                        <li><a href="about.html" class="text-white-50">About</a></li>
+                        <li><a href="programs.html" class="text-white-50">Programs</a></li>
+                        <li><a href="admissions.html" class="text-white-50">Admissions</a></li>
+                        <li><a href="gallery.html" class="text-white-50">Gallery</a></li>
+                        <li><a href="blog.html" class="text-white-50">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="mb-3">Programs</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="programs.html#playgroup" class="text-white-50">Playgroup (Ages 2-4)</a></li>
+                        <li><a href="programs.html#preprimary" class="text-white-50">Pre-Primary 1 (Ages 4-5)</a></li>
+                        <li><a href="programs.html#preprimary" class="text-white-50">Pre-Primary 2 (Ages 5-6)</a></li>
+                        <li><a href="programs.html#primary" class="text-white-50">Grade 1 (Ages 6-7)</a></li>
+                        <li><a href="programs.html#primary" class="text-white-50">Grade 2 (Ages 7-8)</a></li>
+                        <li><a href="programs.html#primary" class="text-white-50">Grade 3 (Ages 8-9)</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="mb-3">Contact Us</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-map-marker-alt me-2"></i><a href="https://www.google.com/maps/place/Wanda+School/@-1.4507971,36.9799888,17z/data=!4m6!3m5!1s0x182f7535a8e5377f:0x9351ec69168984af!8m2!3d-1.4508025!4d36.9825637!16s%2Fg%2F11nxdtjd82?entry=ttu&g_ep=EgoyMDI1MTExMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="text-white-50 text-decoration-none">Waridi Lane, off KMC Road<br>Athi River, Machakos County</a></li>
+                        <li><i class="fas fa-phone me-2"></i><a href="tel:+254757925845" class="text-white-50 text-decoration-none">+254 757 925 845</a></li>
+                        <li><i class="fas fa-envelope me-2"></i><a href="/cdn-cgi/l/email-protection#ea9d8b848e8b9989828585868b9e8283aa8d878b8386c4898587" class="text-white-50 text-decoration-none"><span class="__cf_email__" data-cfemail="daadbbb4bebba9b9b2b5b5b6bbaeb2b39abdb7bbb3b6f4b9b5b7">[email&#160;protected]</span></a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="bg-white my-4">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0">&copy; 2025 Wanda School. All rights reserved
